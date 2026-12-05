@@ -13,7 +13,7 @@ branches keep the version they shipped with, and only backport some security fix
 
 ## Matrix
 
-| Unbound    | Alpine 3.24 |
+| Unbound    | Alpine 3.25 |
 | ---------- | :---------: |
 | **1.26.2** | &check;     |
 
@@ -47,11 +47,11 @@ commit that built it.
 You can find a live example in my [Unbound Docker image](https://github.com/bfren/docker-unbound).
 
 ```Dockerfile
-# load the Unbound files - they are built for (and dynamically linked against) Alpine 3.24
+# load the Unbound files - they are built for (and dynamically linked against) Alpine 3.25
 FROM quay.io/bfren-bin/unbound:1.26.2-261205 AS unbound
 
 # load the same version of Alpine
-FROM alpine:3.24
+FROM alpine:3.25
 
 # copy Unbound files to /
 COPY --from=unbound / /
