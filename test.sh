@@ -1,6 +1,6 @@
 #!/bin/sh
 
-ALPINE=${1:-3.24}
+ALPINE=${1:-3.25}
 UNBOUND=${2:-1.26.2}
 
 docker buildx build \

@@ -1,4 +1,4 @@
-ARG ALPINE=3.24
+ARG ALPINE=3.25
 
 # use target Alpine version as host
 FROM alpine:${ALPINE} AS build
