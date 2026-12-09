@@ -4,7 +4,7 @@ ARG ALPINE=3.25
 FROM alpine:${ALPINE} AS build
 
 # define ARGS
-ARG UNBOUND=1.26.2
+ARG UNBOUND=1.26.3
 
 # install prerequisites
 RUN apk add build-base expat-dev libevent-dev linux-headers nghttp2-dev "openssl-dev>3" pax-utils
