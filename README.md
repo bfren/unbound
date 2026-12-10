@@ -34,7 +34,8 @@ commit that built it.
 ## Adding a release
 
 1. Download `unbound-X.Y.Z.tar.gz` and `unbound-X.Y.Z.tar.gz.sha256` from
-   [NLnet Labs](https://nlnetlabs.nl/projects/unbound/download/) into [src](src).
+   [NLnet Labs](https://nlnetlabs.nl/projects/unbound/download/) into [src](src), and delete the previous version's
+   files unless it stays in the build matrix - git history keeps them.
 2. Update the `UNBOUND` default in [Dockerfile](Dockerfile) and [test.sh](test.sh), the `unbound` matrix in the
    [build workflow](.github/workflows/build.yml), and the matrix above.
 3. Set [VERSION](VERSION) to today's date (`yymmdd`, or `yymmdd.2`, `.3` and so on for another release that day),
