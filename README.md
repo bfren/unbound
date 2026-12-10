@@ -25,7 +25,7 @@ Images are published to `quay.io/bfren-bin/unbound`:
 
 | Tag               | Example         |
 | ----------------- | --------------- |
-| `UNBOUND-VERSION` | `1.26.3-261209` |
+| `UNBOUND-VERSION` | `1.26.3-261210` |
 
 `VERSION` is the build date (`yymmdd`) in [VERSION](VERSION) - pin it to get exactly the same files every time. Builds
 from any branch other than `main` add `-dev` to every tag. Each release is also a GitHub release, `v<VERSION>`, on the
@@ -34,7 +34,8 @@ commit that built it.
 ## Adding a release
 
 1. Download `unbound-X.Y.Z.tar.gz` and `unbound-X.Y.Z.tar.gz.sha256` from
-   [NLnet Labs](https://nlnetlabs.nl/projects/unbound/download/) into [src](src).
+   [NLnet Labs](https://nlnetlabs.nl/projects/unbound/download/) into [src](src), and delete the previous version's
+   files unless it stays in the build matrix - git history keeps them.
 2. Update the `UNBOUND` default in [Dockerfile](Dockerfile) and [test.sh](test.sh), the `unbound` matrix in the
    [build workflow](.github/workflows/build.yml), and the matrix above.
 3. Set [VERSION](VERSION) to today's date (`yymmdd`, or `yymmdd.2`, `.3` and so on for another release that day),
@@ -48,7 +49,7 @@ You can find a live example in my [Unbound Docker image](https://github.com/bfre
 
 ```Dockerfile
 # load the Unbound files - they are built for (and dynamically linked against) Alpine 3.25
-FROM quay.io/bfren-bin/unbound:1.26.3-261209 AS unbound
+FROM quay.io/bfren-bin/unbound:1.26.3-261210 AS unbound
 
 # load the same version of Alpine
 FROM alpine:3.25
