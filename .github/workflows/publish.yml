@@ -1,0 +1,25 @@
+name: publish
+
+# release builds: a push to main (a merged pull request) builds the release tags and the GitHub release - nothing waits
+# on this workflow, as test.yml tested the branch before it was merged
+
+on:
+  push:
+    branches: ['main']
+    # docs-only pushes would rebuild the same VERSION, which is refused
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+# a newer run waits, so a release is never cancelled halfway through tagging
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    permissions:
+      # to create the release
+      contents: write
+    uses: ./.github/workflows/build.yml
+    secrets:
+      QUAY_TOKEN: ${{ secrets.QUAY_TOKEN }}

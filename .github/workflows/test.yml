@@ -1,0 +1,37 @@
+name: test
+
+# development builds: every push to a branch other than main builds -dev tags - documentation-only pushes too, so every
+# pull request gets the build-complete check the ruleset requires; publish.yml builds the release once it is merged
+
+on:
+  push:
+    branches-ignore: ['main']
+    tags-ignore: ['**']
+
+# a newer push cancels the older run, so it cannot finish last and overwrite the newer images
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    permissions:
+      # build-bin.yml's merge job asks for it to create releases, which it only does on main
+      contents: write
+    uses: ./.github/workflows/build.yml
+    secrets:
+      QUAY_TOKEN: ${{ secrets.QUAY_TOKEN }}
+
+  # one check whose name does not change, for the ruleset to require - the matrix jobs are named after their versions,
+  # so requiring them means editing the ruleset whenever a version is added or removed
+  build-complete:
+    if: always()
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      -
+        name: Check every build passed
+        # needs.build.result is 'success' only if every job in the matrix succeeded
+        run: test "${RESULT}" = "success" || { echo "The build matrix finished with result '${RESULT}'." ; exit 1 ; }
+        env:
+          RESULT: ${{ needs.build.result }}
