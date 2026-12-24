@@ -23,3 +23,16 @@ jobs:
     uses: ./.github/workflows/build.yml
     secrets:
       QUAY_TOKEN: ${{ secrets.QUAY_TOKEN }}
+
+  # one notification for the whole matrix; always() is needed or a failed build would skip it
+  notify:
+    if: always()
+    needs: build
+    uses: bfren/bfren/.github/workflows/notify.yml@main
+    with:
+      name: ${{ github.event.repository.name }}
+      results: ${{ toJSON(needs.*.result) }}
+      success-message: Binary Images Published
+      failure-message: Failed to Publish Binary Images
+    secrets:
+      NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
