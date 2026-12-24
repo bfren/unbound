@@ -35,3 +35,16 @@ jobs:
         run: test "${RESULT}" = "success" || { echo "The build matrix finished with result '${RESULT}'." ; exit 1 ; }
         env:
           RESULT: ${{ needs.build.result }}
+
+  # every push builds, so only a failure is worth a notification - here and not in build-bin.yml, which runs once per
+  # version
+  notify:
+    if: ${{ !cancelled() && needs.build.result == 'failure' }}
+    needs: build
+    uses: bfren/bfren/.github/workflows/notify.yml@main
+    with:
+      name: ${{ github.event.repository.name }}
+      results: ${{ toJSON(needs.*.result) }}
+      failure-message: Binary Image Build Failed
+    secrets:
+      NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
